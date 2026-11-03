@@ -62,7 +62,7 @@ export const slides: Slide[] = [
   })),
   { kind: "section", group: "Round 2: Guess the Movie", label: "Guess the Movie", round: "Round 2", title: "Guess the Movie", text: "Guess the movie from the emojis.", icons: ["🎬", "🍿", "🎥"] },
   ...emojis.map((emoji, i): Slide => ({
-    kind: "emoji", group: "Round 2: Guess the Movie", label: `Puzzle ${i + 1}`, heading: `Puzzle ${i + 1}`, emoji, timer: 30,
+    kind: "emoji", group: "Round 2: Guess the Movie", label: `Puzzle ${i + 1}`, heading: `Puzzle ${i + 1}`, emoji,
   })),
   { kind: "section", group: "Round 3: Sing a Song", label: "Sing a Song", round: "Round 3", title: "Sing a Song", text: "Sing at least 2 lines. 15 seconds to start. No repeats.", icons: ["🎤", "🎶", "🎵"] },
   ...songs.map((theme, i): Slide => ({
