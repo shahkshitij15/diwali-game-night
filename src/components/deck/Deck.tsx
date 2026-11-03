@@ -298,7 +298,7 @@ export function Deck() {
           </motion.div>
         </AnimatePresence>
 
-        {showScores && <Scoreboard {...game} onMenu={() => setMenu(true)} />}
+
 
         <button onClick={prev} disabled={index === 0} aria-label="Previous slide" className="absolute left-6 top-1/2 z-20 -translate-y-1/2 text-6xl text-gold/30 transition hover:text-gold disabled:opacity-0">‹</button>
         <button onClick={next} disabled={index === slides.length - 1} aria-label="Next slide" className="absolute right-6 top-1/2 z-20 -translate-y-1/2 text-6xl text-gold/30 transition hover:text-gold disabled:opacity-0">›</button>
