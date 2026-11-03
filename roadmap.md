@@ -2,4 +2,4 @@
 - [x] Guess who: hints one by one, Round 1 label
 - [x] Reorder Round 1
 - [x] No emoji timers
-- [ ] Remove scoring everywhere
+- [x] Remove scoring everywhere

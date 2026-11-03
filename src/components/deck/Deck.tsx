@@ -228,7 +228,7 @@ export function Deck() {
     return () => window.removeEventListener("keydown", onKey);
   }, [next, prev]);
 
-  const showScores = slide.kind !== "title" && slide.kind !== "thanks" && slide.kind !== "teams";
+  const showScores = false;
   const festive = slide.kind === "title" || slide.kind === "section" || slide.kind === "thanks";
   const groups = slides.reduce<Record<string, number[]>>((acc, s, i) => ((acc[s.group] ??= []).push(i), acc), {});
 
