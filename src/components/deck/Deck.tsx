@@ -71,7 +71,9 @@ const Title = ({ children }: { children: ReactNode }) => (
   <h1 className="font-display text-gold-gradient text-[120px] font-black leading-tight">{children}</h1>
 );
 
-function SlideBody({ slide, teams, rename }: { slide: Slide; teams: Team[]; rename: (i: number, n: string) => void }) {
+function SlideBody({ slide, step, teams, rename, renamePlayer }: {
+  slide: Slide; step: number; teams: Team[]; rename: (i: number, n: string) => void; renamePlayer: (i: number, p: number, n: string) => void;
+}) {
   switch (slide.kind) {
     case "title":
       return (
@@ -98,15 +100,21 @@ function SlideBody({ slide, teams, rename }: { slide: Slide; teams: Team[]; rena
       );
     case "teams":
       return (
-        <div className="flex items-center gap-20">
+        <div className="flex items-center gap-14">
           {teams.map((t, i) => (
             <div key={i} className="contents">
-              {i === 1 && <div className="font-display text-gold-gradient text-[160px] font-black">{slide.title}</div>}
-              <div className="flex w-[560px] flex-col items-center gap-6 rounded-[3rem] border-4 border-gold/60 bg-card p-14 glow-gold">
-                <div className="text-8xl">{i === 0 ? "🪔" : "🎆"}</div>
+              {i === 1 && <div className="font-display text-gold-gradient text-[130px] font-black">{slide.title}</div>}
+              <div className="flex w-[680px] flex-col items-center gap-6 rounded-[3rem] border-4 border-gold/60 bg-card px-12 py-10 glow-gold">
                 <input value={t.name} onChange={(e) => rename(i, e.target.value)} onKeyDown={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()}
                   className="w-full border-b-4 border-dashed border-gold/40 bg-transparent text-center font-display text-7xl font-bold text-gold outline-none focus:border-gold" aria-label={`Team ${i + 1} name`} />
-                <div className="text-3xl text-muted-foreground">Click to rename</div>
+                <ul className="grid w-full grid-cols-2 gap-x-6 gap-y-3">
+                  {t.players.map((p, k) => (
+                    <li key={k}>
+                      <input value={p} onChange={(e) => renamePlayer(i, k, e.target.value)} onKeyDown={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()}
+                        className="w-full rounded-xl bg-transparent px-3 py-1 text-center text-4xl outline-none focus:bg-muted" aria-label={`Team ${i + 1} player ${k + 1}`} />
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           ))}
@@ -143,13 +151,23 @@ function SlideBody({ slide, teams, rename }: { slide: Slide; teams: Team[]; rena
       );
     case "question":
       return (
-        <div className="flex w-full max-w-[1650px] flex-col items-center gap-12 text-center">
-          <div className="font-display text-6xl font-bold text-saffron">{slide.heading}</div>
+        <div className="flex w-full max-w-[1650px] flex-col items-center gap-10 text-center">
+          {slide.round && <div className="rounded-full border-2 border-saffron/70 px-8 py-2 text-3xl uppercase tracking-[0.25em] text-saffron">{slide.round}</div>}
+          <div className="font-display text-6xl font-bold text-gold">{slide.heading}</div>
           <p className={`font-medium leading-snug ${slide.text.length > 140 ? "text-6xl" : "text-8xl"}`}>{slide.text}</p>
           {slide.options && (
             <div className="flex flex-wrap justify-center gap-6">
               {slide.options.map((o) => <span key={o} className="rounded-full border-2 border-gold/60 bg-card px-10 py-4 text-5xl text-gold">{o}</span>)}
             </div>
+          )}
+          {slide.hints && (
+            <ol className="flex flex-col gap-5">
+              {slide.hints.slice(0, step).map((h, i) => (
+                <motion.li key={i} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="text-6xl leading-tight">
+                  <span className="mr-4 font-display text-gold">{i + 1}.</span>{h}
+                </motion.li>
+              ))}
+            </ol>
           )}
           {slide.timer && <Timer seconds={slide.timer} />}
         </div>
@@ -203,6 +221,7 @@ export function Deck() {
   const game = useGameState();
   const [[index, dir], setState] = useState<[number, number]>([0, 1]);
   const [menu, setMenu] = useState(false);
+  const [step, setStep] = useState(0);
   const touch = useRef<number | null>(null);
   const slide = slides[index]!;
 
@@ -223,8 +242,16 @@ export function Deck() {
       return [n, n >= cur ? 1 : -1];
     });
   }, []);
-  const next = useCallback(() => setState(([c]) => [Math.min(slides.length - 1, c + 1), 1]), []);
-  const prev = useCallback(() => setState(([c]) => [Math.max(0, c - 1), -1]), []);
+  const hintCount = slide.kind === "question" ? slide.hints?.length ?? 0 : 0;
+  useEffect(() => setStep(0), [index]);
+  const next = useCallback(() => {
+    if (step < hintCount) setStep((s) => s + 1);
+    else setState(([c]) => [Math.min(slides.length - 1, c + 1), 1]);
+  }, [step, hintCount]);
+  const prev = useCallback(() => {
+    if (step > 0) setStep((s) => s - 1);
+    else setState(([c]) => [Math.max(0, c - 1), -1]);
+  }, [step]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -241,7 +268,7 @@ export function Deck() {
     return () => window.removeEventListener("keydown", onKey);
   }, [next, prev]);
 
-  const showScores = slide.kind !== "title" && slide.kind !== "thanks";
+  const showScores = slide.kind !== "title" && slide.kind !== "thanks" && slide.kind !== "teams";
   const festive = slide.kind === "title" || slide.kind === "section" || slide.kind === "thanks";
   const groups = slides.reduce<Record<string, number[]>>((acc, s, i) => ((acc[s.group] ??= []).push(i), acc), {});
 
@@ -267,7 +294,7 @@ export function Deck() {
             initial={{ opacity: 0, x: dir * 120 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: dir * -120 }}
             transition={{ duration: 0.45, ease: "easeOut" }}
             className={`absolute inset-0 flex items-center justify-center px-24 pt-24 ${showScores ? "pb-36" : "pb-20"}`}>
-            <SlideBody slide={slide} teams={game.teams} rename={game.rename} />
+            <SlideBody slide={slide} step={step} teams={game.teams} rename={game.rename} renamePlayer={game.renamePlayer} />
           </motion.div>
         </AnimatePresence>
 
