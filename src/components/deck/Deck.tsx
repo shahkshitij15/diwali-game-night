@@ -41,31 +41,6 @@ function Timer({ seconds }: { seconds: number }) {
   );
 }
 
-function Scoreboard({ teams, addScore, rename, resetScores, onMenu }: ReturnType<typeof useGameState> & { onMenu: () => void }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="absolute inset-x-0 bottom-8 z-30 flex items-center justify-center gap-6" onClick={(e) => e.stopPropagation()}>
-      {teams.map((t, i) => (
-        <div key={i} className="flex items-center gap-4 rounded-full border-2 border-gold/50 bg-card px-6 py-2 backdrop-blur">
-          <input value={t.name} onChange={(e) => rename(i, e.target.value)} onKeyDown={(e) => e.stopPropagation()}
-            className="w-56 bg-transparent text-center text-3xl font-semibold text-gold outline-none" aria-label={`Team ${i + 1} name`} />
-          <button onClick={() => addScore(i, -1)} className="h-12 w-12 rounded-full border border-gold/50 text-3xl text-gold hover:bg-gold/10" aria-label="Minus">−</button>
-          <span className="w-20 text-center font-display text-5xl font-bold text-foreground">{t.score}</span>
-          <button onClick={() => addScore(i, 1)} className="h-12 w-12 rounded-full bg-primary text-3xl text-primary-foreground hover:scale-110" aria-label="Plus">+</button>
-        </div>
-      ))}
-      <div className="relative">
-        <button onClick={() => setOpen((o) => !o)} className="h-12 w-12 rounded-full text-3xl text-muted-foreground hover:text-gold" aria-label="Options">⋯</button>
-        {open && (
-          <div className="absolute bottom-16 right-0 w-64 rounded-xl border border-gold/40 bg-popover p-2 text-2xl">
-            <button className="w-full rounded-lg px-4 py-3 text-left hover:bg-muted" onClick={() => { onMenu(); setOpen(false); }}>Slide menu (M)</button>
-            <button className="w-full rounded-lg px-4 py-3 text-left text-destructive hover:bg-muted" onClick={() => { if (confirm("Reset both scores to 0?")) resetScores(); setOpen(false); }}>Reset scores</button>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
 
 const Title = ({ children }: { children: ReactNode }) => (
   <h1 className="font-display text-gold-gradient text-[120px] font-black leading-tight">{children}</h1>
@@ -190,29 +165,14 @@ function SlideBody({ slide, step, teams, rename, renamePlayer }: {
           {slide.timer && <Timer seconds={slide.timer} />}
         </div>
       );
-    case "thanks": {
-      const top = Math.max(...teams.map((t) => t.score));
-      const tie = teams.every((t) => t.score === top);
+    case "thanks":
       return (
-        <div className="flex flex-col items-center gap-10 text-center">
-          <h1 className="font-display text-gold-gradient text-[160px] font-black leading-none">{slide.title}</h1>
-          <div className="text-7xl tracking-[0.2em] text-saffron">✦ {slide.subtitle} ✦</div>
-          <div className="mt-6 flex gap-16">
-            {teams.map((t, i) => {
-              const win = !tie && t.score === top;
-              return (
-                <div key={i} className={`relative flex w-[520px] flex-col items-center gap-4 rounded-[2.5rem] border-4 p-10 ${win ? "border-gold bg-card glow-gold" : "border-gold/30 bg-card/60"}`}>
-                  {win && <motion.div animate={{ scale: [1, 1.1, 1] }} transition={{ repeat: Infinity, duration: 1.4 }} className="absolute -top-10 rounded-full bg-primary px-8 py-2 text-4xl font-bold text-primary-foreground">🏆 Winner</motion.div>}
-                  <div className="text-5xl font-semibold text-gold">{t.name}</div>
-                  <div className="font-display text-[140px] font-black leading-none">{t.score}</div>
-                </div>
-              );
-            })}
-          </div>
-          {tie && <div className="text-5xl text-gold">It's a tie!</div>}
+        <div className="flex flex-col items-center gap-12 text-center">
+          <h1 className="font-display text-gold-gradient text-[200px] font-black leading-none">{slide.title}</h1>
+          <div className="text-8xl tracking-[0.2em] text-saffron">✦ {slide.subtitle} ✦</div>
+          <div className="mt-6 flex gap-16">{[0, 1, 2, 3, 4].map((i) => <motion.div key={i} animate={{ y: [0, -14, 0] }} transition={{ repeat: Infinity, duration: 2.4, delay: i * 0.3 }}><Diya size={140} /></motion.div>)}</div>
         </div>
       );
-    }
   }
 }
 
