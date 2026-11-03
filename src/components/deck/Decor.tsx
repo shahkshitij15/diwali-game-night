@@ -91,7 +91,7 @@ export function Fireworks({ intensity = 1 }: { intensity?: number }) {
     const burst = () => {
       const x = c.width * (0.15 + Math.random() * 0.7);
       const y = c.height * (0.12 + Math.random() * 0.4);
-      const h = hues[Math.floor(Math.random() * hues.length)];
+      const h = hues[Math.floor(Math.random() * hues.length)] ?? 45;
       for (let i = 0; i < 70; i++) {
         const a = (i / 70) * Math.PI * 2;
         const sp = 2 + Math.random() * 4;

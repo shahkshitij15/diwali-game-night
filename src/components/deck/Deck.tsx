@@ -204,7 +204,7 @@ export function Deck() {
   const [[index, dir], setState] = useState<[number, number]>([0, 1]);
   const [menu, setMenu] = useState(false);
   const touch = useRef<number | null>(null);
-  const slide = slides[index];
+  const slide = slides[index]!;
 
   useEffect(() => {
     const n = Number(new URLSearchParams(window.location.search).get("slide"));
@@ -247,10 +247,10 @@ export function Deck() {
 
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-navy"
-      onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
+      onTouchStart={(e) => (touch.current = e.touches[0]?.clientX ?? null)}
       onTouchEnd={(e) => {
         if (touch.current === null) return;
-        const dx = e.changedTouches[0].clientX - touch.current;
+        const dx = (e.changedTouches[0]?.clientX ?? touch.current) - touch.current;
         if (Math.abs(dx) > 50) (dx < 0 ? next() : prev());
         touch.current = null;
       }}>
@@ -298,7 +298,7 @@ export function Deck() {
                         <li key={i}>
                           <button onClick={() => { go(i); setMenu(false); }}
                             className={`w-full rounded-md px-3 py-1.5 text-left text-lg hover:bg-muted ${i === index ? "bg-primary text-primary-foreground hover:bg-primary" : ""}`}>
-                            <span className="mr-3 opacity-60">{i + 1}.</span>{slides[i].label}
+                            <span className="mr-3 opacity-60">{i + 1}.</span>{slides[i]!.label}
                           </button>
                         </li>
                       ))}
