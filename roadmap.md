@@ -1,0 +1,5 @@
+- [x] Teams slide: names + members
+- [x] Guess who: hints one by one, Round 1 label
+- [x] Reorder Round 1
+- [x] No emoji timers
+- [x] Remove scoring everywhere

@@ -6,21 +6,35 @@ export type Slide =
   | { kind: "teams"; group: string; label: string; title: string }
   | { kind: "rules"; group: string; label: string; title: string; rules: { icon: string; text: string }[] }
   | { kind: "section"; group: string; label: string; round: string; title: string; text: string; icons: string[]; timer?: number }
-  | { kind: "question"; group: string; label: string; heading: string; text: string; options?: string[]; timer?: number }
+  | { kind: "question"; group: string; label: string; heading: string; round?: string; text: string; options?: string[]; hints?: string[]; timer?: number }
   | { kind: "emoji"; group: string; label: string; heading: string; emoji: string; timer?: number }
   | { kind: "song"; group: string; label: string; heading: string; theme: string; timer?: number }
   | { kind: "thanks"; group: string; label: string; title: string; subtitle: string };
 
-const trivia: string[] | { text: string; options?: string[]; timer?: number }[] = [
+// Players per team (edit names here). Shown on the Teams slide.
+export const defaultPlayers: string[][] = [
+  ["Player 1", "Player 2", "Player 3", "Player 4", "Player 5", "Player 6", "Player 7", "Player 8"],
+  ["Player 1", "Player 2", "Player 3", "Player 4", "Player 5", "Player 6", "Player 7", "Player 8"],
+];
+
+// Order: quick warm-up → opinions → Meghna specials → Guess Who finale.
+// `hints` reveal one at a time with Next / arrow / space.
+const trivia: { text: string; options?: string[]; hints?: string[]; timer?: number }[] = [
   { text: "In 60 seconds, write down as many mithais as you can.", timer: 60 },
-  { text: "Put these cities in order from least to most populated:", options: ["Ahmedabad", "Pune", "Gurugram", "Hyderabad", "Lucknow"] },
-  { text: "According to Meghna, which is her best dessert?", options: ["Tres Leches", "Matcha Cheesecake", "Orange Cheesecake", "Apple Pie", "Banana Bread", "Chocolate Brownie"] },
   { text: "Top 3 favourite Bollywood actors?" },
   { text: "If you could swap bodies with anyone, who would it be?" },
   { text: "Who could survive a zombie apocalypse, according to you?" },
-  { text: "Guess who I am: “I love long walks on the beach. I have a high thread count. I am the original Salt Bae. I conducted many social experiments. I was one of the first to do intermittent fasting.”" },
-  { text: "Guess who I am: “I am very busy on Raksha Bandhan. I wish my brothers did something except divorce. There is no guardian for my galaxy.”" },
+  { text: "Put these cities in order from least to most populated:", options: ["Ahmedabad", "Pune", "Gurugram", "Hyderabad", "Lucknow"] },
+  { text: "According to Meghna, which is her best dessert?", options: ["Tres Leches", "Matcha Cheesecake", "Orange Cheesecake", "Apple Pie", "Banana Bread", "Chocolate Brownie"] },
   { text: "If I were to drive from Meghna's place to Salesforce Tower right now, how long would it take?" },
+  {
+    text: "Guess who I am",
+    hints: ["I love long walks on the beach.", "I have a high thread count.", "I am the original Salt Bae.", "I conducted many social experiments.", "I was one of the first to do intermittent fasting."],
+  },
+  {
+    text: "Guess who I am",
+    hints: ["I am very busy on Raksha Bandhan.", "I wish my brothers did something except divorce.", "There is no guardian for my galaxy."],
+  },
 ];
 
 const emojis = ["😀😢😡🤢😨", "🙋‍♂️✅🫂", "🍎⬇️🧑‍🚀", "1️⃣🐯", "💨😡", "🕐😀🕐😭👨‍👩‍👧‍👦", "☀️⬆️👦", "♾️☀️🧼🧠"];
@@ -44,11 +58,11 @@ export const slides: Slide[] = [
   },
   { kind: "section", group: "Round 1: Trivia", label: "Trivia", round: "Round 1", title: "Trivia", text: "Huddle with your team and answer together.", icons: ["🧠", "❓", "🪔"] },
   ...(trivia as { text: string; options?: string[]; timer?: number }[]).map((q, i): Slide => ({
-    kind: "question", group: "Round 1: Trivia", label: `Question ${i + 1}`, heading: `Question ${i + 1}`, ...q,
+    kind: "question", group: "Round 1: Trivia", label: `Question ${i + 1}`, heading: `Question ${i + 1}`, round: "Round 1 · Trivia", ...q,
   })),
   { kind: "section", group: "Round 2: Guess the Movie", label: "Guess the Movie", round: "Round 2", title: "Guess the Movie", text: "Guess the movie from the emojis.", icons: ["🎬", "🍿", "🎥"] },
   ...emojis.map((emoji, i): Slide => ({
-    kind: "emoji", group: "Round 2: Guess the Movie", label: `Puzzle ${i + 1}`, heading: `Puzzle ${i + 1}`, emoji, timer: 30,
+    kind: "emoji", group: "Round 2: Guess the Movie", label: `Puzzle ${i + 1}`, heading: `Puzzle ${i + 1}`, emoji,
   })),
   { kind: "section", group: "Round 3: Sing a Song", label: "Sing a Song", round: "Round 3", title: "Sing a Song", text: "Sing at least 2 lines. 15 seconds to start. No repeats.", icons: ["🎤", "🎶", "🎵"] },
   ...songs.map((theme, i): Slide => ({
