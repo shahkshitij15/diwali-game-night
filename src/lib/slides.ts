@@ -28,13 +28,13 @@ const trivia: { text: string; options?: string[]; scoring?: number[]; hints?: st
   { text: "According to Meghna, which is her best dessert?", options: ["Tres Leches", "Matcha Cheesecake", "Orange Cheesecake", "Apple Pie", "Banana Bread", "Chocolate Brownie"], answer: "Chocolate Brownie" },
   { text: "According to the Baymisal people, who could survive a zombie apocalypse? Guess the top 3.", scoring: topThreeScoring },
   {
-    text: "Guess who I am",
+    text: "Guess who am I",
     hints: ["I love long walks on the beach.", "I have a high thread count.", "I am the original Salt Bae.", "I conducted many social experiments.", "I was one of the first to do intermittent fasting."],
     answer: "Mahatma Gandhi",
   },
   { text: "According to the Baymisal people, what is their favourite city in the Bay Area? Guess the top 3.", scoring: topThreeScoring },
   {
-    text: "Guess who I am",
+    text: "Guess who am I",
     hints: ["I am very busy on Raksha Bandhan.", "I wish my brothers did something except divorce.", "There is no guardian for my galaxy."],
     answer: "Salman Khan",
   },
