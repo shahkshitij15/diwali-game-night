@@ -41,12 +41,12 @@ const trivia: { text: string; options?: string[]; hints?: string[]; answer?: str
 
 const emojis: { emoji: string; answer: string }[] = [
   { emoji: "😀😢😡🤢😨", answer: "Inside Out" },
-  { emoji: "🙋‍♂️✅🫂", answer: "Yes Man" },
-  { emoji: "🍎⬇️🧑‍🚀", answer: "Gravity" },
+  { emoji: "🙋‍♂️✅🫂", answer: "Main Hoon Na" },
+  { emoji: "🍎⬇️👨‍🚀", answer: "Gravity" },
   { emoji: "1️⃣🐯", answer: "Ek Tha Tiger" },
   { emoji: "💨😡", answer: "Fast & Furious" },
-  { emoji: "🕐😀🕐😭👨‍👩‍👧‍👦", answer: "Kabhi Khushi Kabhie Gham" },
-  { emoji: "☀️⬆️👦", answer: "Sooryavanshi" },
+  { emoji: "🕛😀🕛😭👨‍👩‍👧‍👦", answer: "Kabhi Khushi Kabhie Gham" },
+  { emoji: "☀️⬆️👱", answer: "Wake Up Sid" },
   { emoji: "♾️☀️🧼🧠", answer: "Eternal Sunshine of the Spotless Mind" },
 ];
 
