@@ -17,22 +17,22 @@ export const defaultPlayers: string[][] = [
   ["Player 1", "Player 2", "Player 3", "Player 4", "Player 5", "Player 6", "Player 7", "Player 8"],
 ];
 
-// Order: quick warm-up → opinions → Meghna specials → Guess Who finale.
+// Mix timed, opinion, factual and hint-based questions for variety.
 // `hints` reveal one at a time with Next / arrow / space.
 const topThreeScoring = [1, 2, 3];
 const trivia: { text: string; options?: string[]; scoring?: number[]; hints?: string[]; answer?: string; timer?: number }[] = [
   { text: "In 60 seconds, write down as many Indian mithais as you can.", timer: 60 },
   { text: "According to the Baymisal people, name their top 3 favourite Bollywood actors.", scoring: topThreeScoring },
-  { text: "According to the Baymisal people, if they could swap lives with anyone, who would it be? Guess the top 3 answers.", scoring: topThreeScoring },
-  { text: "According to the Baymisal people, who could survive a zombie apocalypse? Guess the top 3.", scoring: topThreeScoring },
-  { text: "According to the Baymisal people, what is their favourite city in the Bay Area? Guess the top 3.", scoring: topThreeScoring },
   { text: "Put these cities in order from least to most populated:", options: ["Ahmedabad", "Pune", "Gurugram", "Hyderabad", "Lucknow"], answer: "Gurugram → Lucknow → Pune → Ahmedabad → Hyderabad" },
+  { text: "According to the Baymisal people, if they could swap lives with anyone, who would it be? Guess the top 3 answers.", scoring: topThreeScoring },
   { text: "According to Meghna, which is her best dessert?", options: ["Tres Leches", "Matcha Cheesecake", "Orange Cheesecake", "Apple Pie", "Banana Bread", "Chocolate Brownie"], answer: "Chocolate Brownie" },
+  { text: "According to the Baymisal people, who could survive a zombie apocalypse? Guess the top 3.", scoring: topThreeScoring },
   {
     text: "Guess who I am",
     hints: ["I love long walks on the beach.", "I have a high thread count.", "I am the original Salt Bae.", "I conducted many social experiments.", "I was one of the first to do intermittent fasting."],
     answer: "Mahatma Gandhi",
   },
+  { text: "According to the Baymisal people, what is their favourite city in the Bay Area? Guess the top 3.", scoring: topThreeScoring },
   {
     text: "Guess who I am",
     hints: ["I am very busy on Raksha Bandhan.", "I wish my brothers did something except divorce.", "There is no guardian for my galaxy."],
