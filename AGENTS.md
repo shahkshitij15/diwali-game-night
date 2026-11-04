@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep rank-based point values in the central slide data and render scoring from those values so scoring rules can be tested independently of presentation text.

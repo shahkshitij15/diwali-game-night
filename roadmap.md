@@ -3,3 +3,6 @@
 - [x] Reorder Round 1
 - [x] No emoji timers
 - [x] Remove scoring everywhere
+- [x] Rounds: vertical, one revealed per click
+- [x] Questions 3–5: show rank-based scoring and verify
+- [ ] Mix Round 1 question types while preserving each question’s scoring and answers
