@@ -6,7 +6,7 @@ export type Slide =
   | { kind: "teams"; group: string; label: string; title: string }
   | { kind: "rules"; group: string; label: string; title: string; rules: { icon: string; text: string }[] }
   | { kind: "section"; group: string; label: string; round: string; title: string; text: string; icons: string[]; timer?: number }
-  | { kind: "question"; group: string; label: string; heading: string; round?: string; text: string; options?: string[]; hints?: string[]; answer?: string; timer?: number }
+  | { kind: "question"; group: string; label: string; heading: string; round?: string; text: string; options?: string[]; scoring?: number[]; hints?: string[]; answer?: string; timer?: number }
   | { kind: "emoji"; group: string; label: string; heading: string; emoji: string; answer?: string; timer?: number }
   | { kind: "song"; group: string; label: string; heading: string; theme: string; timer?: number }
   | { kind: "thanks"; group: string; label: string; title: string; subtitle: string };
@@ -19,12 +19,13 @@ export const defaultPlayers: string[][] = [
 
 // Order: quick warm-up → opinions → Meghna specials → Guess Who finale.
 // `hints` reveal one at a time with Next / arrow / space.
-const trivia: { text: string; options?: string[]; hints?: string[]; answer?: string; timer?: number }[] = [
+const topThreeScoring = [1, 2, 3];
+const trivia: { text: string; options?: string[]; scoring?: number[]; hints?: string[]; answer?: string; timer?: number }[] = [
   { text: "In 60 seconds, write down as many Indian mithais as you can.", timer: 60 },
-  { text: "According to the Baymisal people, name their top 3 favourite Bollywood actors.", options: ["#1 = 1 point", "#2 = 2 points", "#3 = 3 points"] },
-  { text: "According to the Baymisal people, if they could swap lives with anyone, who would it be? Guess the top 3 answers." },
-  { text: "According to the Baymisal people, who could survive a zombie apocalypse? Guess the top 3." },
-  { text: "According to the Baymisal people, what is their favourite city in the Bay Area? Guess the top 3." },
+  { text: "According to the Baymisal people, name their top 3 favourite Bollywood actors.", scoring: topThreeScoring },
+  { text: "According to the Baymisal people, if they could swap lives with anyone, who would it be? Guess the top 3 answers.", scoring: topThreeScoring },
+  { text: "According to the Baymisal people, who could survive a zombie apocalypse? Guess the top 3.", scoring: topThreeScoring },
+  { text: "According to the Baymisal people, what is their favourite city in the Bay Area? Guess the top 3.", scoring: topThreeScoring },
   { text: "Put these cities in order from least to most populated:", options: ["Ahmedabad", "Pune", "Gurugram", "Hyderabad", "Lucknow"], answer: "Gurugram → Lucknow → Pune → Ahmedabad → Hyderabad" },
   { text: "According to Meghna, which is her best dessert?", options: ["Tres Leches", "Matcha Cheesecake", "Orange Cheesecake", "Apple Pie", "Banana Bread", "Chocolate Brownie"], answer: "Chocolate Brownie" },
   {

@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { slides, type Slide } from "@/lib/slides";
+import { Button } from "@/components/ui/button";
 import { useGameState, type Team } from "@/hooks/use-game-state";
 import { Diya, Fireworks, Garland, Rangoli, Sparkles } from "./Decor";
 
@@ -71,11 +72,11 @@ function SlideBody({ slide, step, teams, rename, renamePlayer }: {
       return (
         <div className="flex w-full max-w-[1760px] flex-col items-center gap-12">
           <Title>{slide.title}</Title>
-          <ol className="flex flex-nowrap items-center justify-center gap-10">
+          <ol className="flex h-[560px] w-[1120px] flex-col items-start gap-7">
             {slide.items.map((it, i) => (
-              <motion.li key={it} initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + i * 0.08 }}
-                className="flex items-center gap-4 whitespace-nowrap text-4xl font-medium">
-                <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-primary font-display text-4xl font-bold text-primary-foreground glow-gold">{i + 1}</span>
+              <motion.li key={it} initial={false} animate={{ opacity: i < step ? 1 : 0, x: i < step ? 0 : -30 }} transition={{ duration: 0.25 }} aria-hidden={i >= step}
+                className="flex h-20 items-center gap-8 whitespace-nowrap text-6xl font-medium">
+                <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-primary font-display text-5xl font-bold text-primary-foreground glow-gold">{i + 1}</span>
                 {it}
               </motion.li>
             ))}
@@ -142,6 +143,11 @@ function SlideBody({ slide, step, teams, rename, renamePlayer }: {
           {slide.options && (
             <div className="flex flex-wrap justify-center gap-6">
               {slide.options.map((o) => <span key={o} className="rounded-full border-2 border-gold/60 bg-card px-10 py-4 text-5xl text-gold">{o}</span>)}
+            </div>
+          )}
+          {slide.scoring && (
+            <div className="flex justify-center gap-6">
+              {slide.scoring.map((points, i) => <span key={i} className="rounded-full border-2 border-gold/60 bg-card px-10 py-4 text-5xl text-gold">#{i + 1} = {points} {points === 1 ? "point" : "points"}</span>)}
             </div>
           )}
           {slide.hints && (
@@ -213,7 +219,7 @@ export function Deck() {
       return [n, n >= cur ? 1 : -1];
     });
   }, []);
-  const hintCount = slide.kind === "question" ? slide.hints?.length ?? 0 : 0;
+  const hintCount = slide.kind === "agenda" ? slide.items.length : slide.kind === "question" ? slide.hints?.length ?? 0 : 0;
   useEffect(() => setStep(0), [index]);
   const next = useCallback(() => {
     if (step < hintCount) setStep((s) => s + 1);
@@ -264,15 +270,16 @@ export function Deck() {
           <motion.div key={index} custom={dir}
             initial={{ opacity: 0, x: dir * 120 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: dir * -120 }}
             transition={{ duration: 0.45, ease: "easeOut" }}
-            className={`absolute inset-0 flex items-center justify-center px-24 pt-24 ${showScores ? "pb-36" : "pb-20"}`}>
+            onClick={slide.kind === "agenda" ? next : undefined}
+            className={`absolute inset-0 flex items-center justify-center px-24 pt-24 ${showScores ? "pb-36" : "pb-20"} ${slide.kind === "agenda" ? "cursor-pointer" : ""}`}>
             <SlideBody slide={slide} step={step} teams={game.teams} rename={game.rename} renamePlayer={game.renamePlayer} />
           </motion.div>
         </AnimatePresence>
 
 
 
-        <button onClick={prev} disabled={index === 0} aria-label="Previous slide" className="absolute left-6 top-1/2 z-20 -translate-y-1/2 text-6xl text-gold/30 transition hover:text-gold disabled:opacity-0">‹</button>
-        <button onClick={next} disabled={index === slides.length - 1} aria-label="Next slide" className="absolute right-6 top-1/2 z-20 -translate-y-1/2 text-6xl text-gold/30 transition hover:text-gold disabled:opacity-0">›</button>
+        <Button variant="ghost" onClick={prev} disabled={index === 0} aria-label="Previous slide" className="absolute left-6 top-1/2 z-20 h-24 w-20 -translate-y-1/2 p-0 text-6xl text-gold/30 transition hover:text-gold disabled:opacity-0">‹</Button>
+        <Button variant="ghost" onClick={next} disabled={index === slides.length - 1} aria-label="Next slide" className="absolute right-6 top-1/2 z-20 h-24 w-20 -translate-y-1/2 p-0 text-6xl text-gold/30 transition hover:text-gold disabled:opacity-0">›</Button>
 
         <div className="absolute inset-x-0 bottom-0 z-20 h-2 bg-muted">
           <motion.div className="h-full bg-primary glow-gold" animate={{ width: `${((index + 1) / slides.length) * 100}%` }} />
