@@ -42,6 +42,15 @@ function Timer({ seconds }: { seconds: number }) {
 }
 
 
+function Reveal({ answer }: { answer: string }) {
+  const [shown, setShown] = useState(false);
+  return shown ? (
+    <motion.div initial={{ scale: 0.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="rounded-3xl border-4 border-gold bg-card px-14 py-6 font-display text-7xl font-bold text-gold-gradient glow-gold">{answer}</motion.div>
+  ) : (
+    <button onClick={(e) => { e.stopPropagation(); setShown(true); }} className="rounded-full bg-primary px-12 py-5 text-4xl font-semibold text-primary-foreground glow-gold transition hover:scale-105">Reveal answer</button>
+  );
+}
+
 const Title = ({ children }: { children: ReactNode }) => (
   <h1 className="font-display text-gold-gradient text-[120px] font-black leading-tight">{children}</h1>
 );
@@ -60,13 +69,13 @@ function SlideBody({ slide, step, teams, rename, renamePlayer }: {
       );
     case "agenda":
       return (
-        <div className="flex w-full max-w-[1500px] flex-col items-center gap-12">
+        <div className="flex w-full max-w-[1760px] flex-col items-center gap-12">
           <Title>{slide.title}</Title>
-          <ol className="grid grid-cols-2 gap-x-20 gap-y-7">
+          <ol className="flex flex-nowrap items-center justify-center gap-10">
             {slide.items.map((it, i) => (
               <motion.li key={it} initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + i * 0.08 }}
-                className={`flex items-center gap-6 text-5xl font-medium ${i === slide.items.length - 1 ? "col-span-2 justify-center" : ""}`}>
-                <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-primary font-display text-4xl font-bold text-primary-foreground glow-gold">{i + 1}</span>
+                className="flex items-center gap-4 whitespace-nowrap text-4xl font-medium">
+                <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-primary font-display text-4xl font-bold text-primary-foreground glow-gold">{i + 1}</span>
                 {it}
               </motion.li>
             ))}
@@ -99,12 +108,12 @@ function SlideBody({ slide, step, teams, rename, renamePlayer }: {
       return (
         <div className="flex flex-col items-center gap-16">
           <Title>{slide.title}</Title>
-          <div className="flex gap-12">
+          <div className="flex gap-8">
             {slide.rules.map((r, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.15 }}
-                className="flex w-[480px] flex-col items-center gap-8 rounded-[2.5rem] border-2 border-gold/50 bg-card p-12 text-center">
+                className="flex w-[390px] flex-col items-center gap-6 rounded-[2.5rem] border-2 border-gold/50 bg-card p-10 text-center">
                 <div className="emoji text-[130px]">{r.icon}</div>
-                <div className="text-5xl font-medium leading-tight">{r.text}</div>
+                <div className="text-4xl font-medium leading-tight">{r.text}</div>
               </motion.div>
             ))}
           </div>
@@ -144,6 +153,7 @@ function SlideBody({ slide, step, teams, rename, renamePlayer }: {
               ))}
             </ol>
           )}
+          {slide.answer && (!slide.hints || step >= slide.hints.length) && <Reveal answer={slide.answer} />}
           {slide.timer && <Timer seconds={slide.timer} />}
         </div>
       );
@@ -152,6 +162,7 @@ function SlideBody({ slide, step, teams, rename, renamePlayer }: {
         <div className="flex flex-col items-center gap-12">
           <div className="font-display text-7xl font-bold text-saffron">{slide.heading}</div>
           <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", delay: 0.2 }} className="emoji text-[230px]">{slide.emoji}</motion.div>
+          {slide.answer && <Reveal answer={slide.answer} />}
           {slide.timer && <Timer seconds={slide.timer} />}
         </div>
       );
