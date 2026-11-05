@@ -25,7 +25,7 @@ const trivia: { text: string; options?: string[]; scoring?: number[]; scoringTex
     text: "According to the Baymisal people, name their top 3 favourite Bollywood actors.",
     hints: ["It's a tie for second and third place."],
     scoring: [1, 2, 2],
-    answer: "1. Ranveer Singh\n2. Hritik\n3. SRK",
+    answer: "1. Ranveer Singh\n2. Hrithik Roshan\n3. SRK",
   },
   { text: "Put these cities in order from least to most populated:", options: ["Ahmedabad", "Pune", "Gurugram", "Hyderabad", "Lucknow"], answer: "Gurugram → Lucknow → Pune → Ahmedabad → Hyderabad" },
   {

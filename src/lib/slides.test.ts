@@ -12,7 +12,7 @@ describe("Baymisal question scoring and answers", () => {
     const q = question("favourite Bollywood actors");
     expect(q.scoring).toEqual([1, 2, 2]);
     expect(q.hints).toEqual(["It's a tie for second and third place."]);
-    expect(q.answer).toBe("1. Ranveer Singh\n2. Hritik\n3. SRK");
+    expect(q.answer).toBe("1. Ranveer Singh\n2. Hrithik Roshan\n3. SRK");
   });
 
   it("awards one point per right guess for the swap-lives question", () => {
