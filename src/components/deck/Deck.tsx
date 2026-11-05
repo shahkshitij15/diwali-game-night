@@ -141,7 +141,7 @@ function SlideBody({ slide, step, teams, rename, renamePlayer }: {
         <div className="flex w-full max-w-[1650px] flex-col items-center gap-10 text-center">
           {slide.round && <div className="rounded-full border-2 border-saffron/70 px-8 py-2 text-3xl uppercase tracking-[0.25em] text-saffron">{slide.round}</div>}
           <div className="font-display text-6xl font-bold text-gold">{slide.heading}</div>
-          <p className={`font-medium leading-snug ${slide.text.length > 140 ? "text-6xl" : "text-8xl"}`}>{slide.text}</p>
+          <p className={`font-medium leading-snug ${slide.text.length > 110 ? "text-5xl" : slide.text.length > 70 ? "text-6xl" : "text-8xl"}`}>{slide.text}</p>
           {slide.options && (
             <div className="flex flex-wrap justify-center gap-6">
               {slide.options.map((o) => <span key={o} className="rounded-full border-2 border-gold/60 bg-card px-10 py-4 text-5xl text-gold">{o}</span>)}
