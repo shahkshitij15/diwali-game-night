@@ -45,8 +45,10 @@ function Timer({ seconds }: { seconds: number }) {
 
 function Reveal({ answer }: { answer: string }) {
   const [shown, setShown] = useState(false);
+  const lines = answer.split("\n").length;
+  const size = lines > 2 ? "text-5xl" : lines > 1 ? "text-6xl" : "text-7xl";
   return shown ? (
-    <motion.div initial={{ scale: 0.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="whitespace-pre-line rounded-3xl border-4 border-gold bg-card px-14 py-6 text-left font-display text-7xl leading-tight font-bold text-gold-gradient glow-gold">{answer}</motion.div>
+    <motion.div initial={{ scale: 0.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={`whitespace-pre-line rounded-3xl border-4 border-gold bg-card px-14 py-6 text-left font-display leading-tight font-bold text-gold-gradient glow-gold ${size}`}>{answer}</motion.div>
   ) : (
     <button onClick={(e) => { e.stopPropagation(); setShown(true); }} className="rounded-full bg-primary px-12 py-5 text-4xl font-semibold text-primary-foreground glow-gold transition hover:scale-105">Reveal answer</button>
   );
