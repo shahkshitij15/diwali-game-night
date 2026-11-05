@@ -5,4 +5,5 @@
 - [x] Remove scoring everywhere
 - [x] Rounds: vertical, one revealed per click
 - [x] Questions 3–5: show rank-based scoring and verify
-- [ ] Mix Round 1 question types while preserving each question’s scoring and answers
+- [x] Mix Round 1 question types while preserving each question’s scoring and answers
+- [x] Four Baymisal questions: hints, per-question points, reveal answers (actors, swap lives, zombie top 2, Bay Area votes)

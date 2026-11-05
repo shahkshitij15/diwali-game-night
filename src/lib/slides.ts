@@ -6,7 +6,7 @@ export type Slide =
   | { kind: "teams"; group: string; label: string; title: string }
   | { kind: "rules"; group: string; label: string; title: string; rules: { icon: string; text: string }[] }
   | { kind: "section"; group: string; label: string; round: string; title: string; text: string; icons: string[]; timer?: number }
-  | { kind: "question"; group: string; label: string; heading: string; round?: string; text: string; options?: string[]; scoring?: number[]; hints?: string[]; answer?: string; timer?: number }
+  | { kind: "question"; group: string; label: string; heading: string; round?: string; text: string; options?: string[]; scoring?: number[]; scoringText?: string; hints?: string[]; answer?: string; timer?: number }
   | { kind: "emoji"; group: string; label: string; heading: string; emoji: string; answer?: string; timer?: number }
   | { kind: "song"; group: string; label: string; heading: string; theme: string; timer?: number }
   | { kind: "thanks"; group: string; label: string; title: string; subtitle: string };
@@ -19,20 +19,36 @@ export const defaultPlayers: string[][] = [
 
 // Mix timed, opinion, factual and hint-based questions for variety.
 // `hints` reveal one at a time with Next / arrow / space.
-const topThreeScoring = [1, 2, 3];
-const trivia: { text: string; options?: string[]; scoring?: number[]; hints?: string[]; answer?: string; timer?: number }[] = [
+const trivia: { text: string; options?: string[]; scoring?: number[]; scoringText?: string; hints?: string[]; answer?: string; timer?: number }[] = [
   { text: "In 60 seconds, write down as many Indian mithais as you can.", timer: 60 },
-  { text: "According to the Baymisal people, name their top 3 favourite Bollywood actors.", scoring: topThreeScoring },
+  {
+    text: "According to the Baymisal people, name their top 3 favourite Bollywood actors.",
+    hints: ["It's a tie for second and third place."],
+    scoring: [1, 2, 2],
+    answer: "1. Ranveer Singh\n2. Hritik\n3. SRK",
+  },
   { text: "Put these cities in order from least to most populated:", options: ["Ahmedabad", "Pune", "Gurugram", "Hyderabad", "Lucknow"], answer: "Gurugram → Lucknow → Pune → Ahmedabad → Hyderabad" },
-  { text: "According to the Baymisal people, if they could swap lives with anyone, who would it be? Guess the top 3 answers.", scoring: topThreeScoring },
+  {
+    text: "According to the Baymisal people, if they could swap lives with anyone, who would it be? Guess the top 3 answers.",
+    hints: ["It was a tie, with each of them receiving 3 votes."],
+    scoringText: "1 point for each right guess",
+    answer: "1. Akshay\n2. Meghna\n3. Tirth",
+  },
   { text: "According to Meghna, which is her best dessert?", options: ["Tres Leches", "Matcha Cheesecake", "Orange Cheesecake", "Apple Pie", "Banana Bread", "Chocolate Brownie"], answer: "Chocolate Brownie" },
-  { text: "According to the Baymisal people, who could survive a zombie apocalypse? Guess the top 3.", scoring: topThreeScoring },
+  {
+    text: "According to the Baymisal people, who could survive a zombie apocalypse? Guess the top 2.",
+    scoring: [1, 2],
+    answer: "1. Priyal\n2. Akshay",
+  },
   {
     text: "Guess who am I",
     hints: ["I love long walks on the beach.", "I have a high thread count.", "I am the original Salt Bae.", "I conducted many social experiments.", "I was one of the first to do intermittent fasting."],
     answer: "Mahatma Gandhi",
   },
-  { text: "According to the Baymisal people, what is their favourite city in the Bay Area? Guess the top 3.", scoring: topThreeScoring },
+  {
+    text: "Palo Alto and San Francisco are everyone's favourite two cities. During voting the difference in votes was 1. Can you guess how many votes each city got?",
+    answer: "San Francisco: 6 votes\nPalo Alto: 5 votes",
+  },
   {
     text: "Guess who am I",
     hints: ["I am very busy on Raksha Bandhan.", "I wish my brothers did something except divorce.", "There is no guardian for my galaxy."],

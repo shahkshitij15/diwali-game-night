@@ -45,8 +45,10 @@ function Timer({ seconds }: { seconds: number }) {
 
 function Reveal({ answer }: { answer: string }) {
   const [shown, setShown] = useState(false);
+  const lines = answer.split("\n").length;
+  const size = lines > 2 ? "text-4xl" : lines > 1 ? "text-6xl" : "text-7xl";
   return shown ? (
-    <motion.div initial={{ scale: 0.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="rounded-3xl border-4 border-gold bg-card px-14 py-6 font-display text-7xl font-bold text-gold-gradient glow-gold">{answer}</motion.div>
+    <motion.div initial={{ scale: 0.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={`whitespace-pre-line rounded-3xl border-4 border-gold bg-card px-14 py-6 text-left font-display leading-tight font-bold text-gold-gradient glow-gold ${size}`}>{answer}</motion.div>
   ) : (
     <button onClick={(e) => { e.stopPropagation(); setShown(true); }} className="rounded-full bg-primary px-12 py-5 text-4xl font-semibold text-primary-foreground glow-gold transition hover:scale-105">Reveal answer</button>
   );
@@ -136,10 +138,10 @@ function SlideBody({ slide, step, teams, rename, renamePlayer }: {
       );
     case "question":
       return (
-        <div className="flex w-full max-w-[1650px] flex-col items-center gap-10 text-center">
+        <div className="flex w-full max-w-[1650px] flex-col items-center gap-8 text-center">
           {slide.round && <div className="rounded-full border-2 border-saffron/70 px-8 py-2 text-3xl uppercase tracking-[0.25em] text-saffron">{slide.round}</div>}
           <div className="font-display text-6xl font-bold text-gold">{slide.heading}</div>
-          <p className={`font-medium leading-snug ${slide.text.length > 140 ? "text-6xl" : "text-8xl"}`}>{slide.text}</p>
+          <p className={`font-medium leading-snug ${slide.text.length > 110 ? "text-5xl" : slide.text.length > 70 ? "text-6xl" : "text-8xl"}`}>{slide.text}</p>
           {slide.options && (
             <div className="flex flex-wrap justify-center gap-6">
               {slide.options.map((o) => <span key={o} className="rounded-full border-2 border-gold/60 bg-card px-10 py-4 text-5xl text-gold">{o}</span>)}
@@ -148,6 +150,11 @@ function SlideBody({ slide, step, teams, rename, renamePlayer }: {
           {slide.scoring && (
             <div className="flex justify-center gap-6">
               {slide.scoring.map((points, i) => <span key={i} className="rounded-full border-2 border-gold/60 bg-card px-10 py-4 text-5xl text-gold">#{i + 1} = {points} {points === 1 ? "point" : "points"}</span>)}
+            </div>
+          )}
+          {slide.scoringText && (
+            <div className="flex justify-center gap-6">
+              <span className="rounded-full border-2 border-gold/60 bg-card px-10 py-4 text-5xl text-gold">{slide.scoringText}</span>
             </div>
           )}
           {slide.hints && (
