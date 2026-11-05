@@ -39,3 +39,17 @@ describe("Baymisal question scoring and answers", () => {
     expect(q.answer).toBe("San Francisco: 6 votes\nPalo Alto: 5 votes");
   });
 });
+
+describe("round-break slides", () => {
+  it("shows 7 hook-step rounds before Dumb Charades and 6 charades rounds before Thank You", () => {
+    const hookRounds = slides.filter((s) => s.kind === "round" && s.group === "Round 4: Do the Hook Step");
+    const charadesRounds = slides.filter((s) => s.kind === "round" && s.group === "Round 5: Dumb Charades");
+    expect(hookRounds.map((s) => s.kind === "round" && s.text)).toEqual(["Round 1", "Round 2", "Round 3", "Round 4", "Round 5", "Round 6", "Round 7"]);
+    expect(charadesRounds.map((s) => s.kind === "round" && s.text)).toEqual(["Round 1", "Round 2", "Round 3", "Round 4", "Round 5", "Round 6"]);
+
+    const idx = (label: string) => slides.findIndex((s) => s.label === label);
+    expect(idx("Hook Step · Round 7")).toBeLessThan(idx("Dumb Charades"));
+    expect(idx("Dumb Charades")).toBeLessThan(idx("Dumb Charades · Round 1"));
+    expect(idx("Dumb Charades · Round 6")).toBeLessThan(idx("Thank you"));
+  });
+});

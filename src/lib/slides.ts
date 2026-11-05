@@ -9,6 +9,7 @@ export type Slide =
   | { kind: "question"; group: string; label: string; heading: string; round?: string; text: string; options?: string[]; scoring?: number[]; scoringText?: string; hints?: string[]; answer?: string; timer?: number }
   | { kind: "emoji"; group: string; label: string; heading: string; emoji: string; answer?: string; timer?: number }
   | { kind: "song"; group: string; label: string; heading: string; theme: string; timer?: number }
+  | { kind: "round"; group: string; label: string; text: string }
   | { kind: "thanks"; group: string; label: string; title: string; subtitle: string };
 
 // Players per team (edit names here). Shown on the Teams slide.
@@ -98,6 +99,12 @@ export const slides: Slide[] = [
     kind: "song", group: "Round 3: Sing a Song", label: `Theme ${i + 1}: ${theme}`, heading: `Theme ${i + 1}`, theme, timer: 15,
   })),
   { kind: "section", group: "Round 4: Do the Hook Step", label: "Do the Hook Step", round: "Round 4", title: "Do the Hook Step", text: "I'll play the song, you dance the hook step. Number of people dancing = number of points!", icons: ["💃", "🕺", "🎶"] },
+  ...[1, 2, 3, 4, 5, 6, 7].map((n): Slide => ({
+    kind: "round", group: "Round 4: Do the Hook Step", label: `Hook Step · Round ${n}`, text: `Round ${n}`,
+  })),
   { kind: "section", group: "Round 5: Dumb Charades", label: "Dumb Charades", round: "Round 5", title: "Dumb Charades: Food Edition", text: "Act out the dish. No talking. 60 seconds.", icons: ["🍛", "🪔", "🥘"], timer: 60 },
+  ...[1, 2, 3, 4, 5, 6].map((n): Slide => ({
+    kind: "round", group: "Round 5: Dumb Charades", label: `Dumb Charades · Round ${n}`, text: `Round ${n}`,
+  })),
   { kind: "thanks", group: "Finale", label: "Thank you", title: "Thank You", subtitle: "Happy Diwali" },
 ];

@@ -136,6 +136,13 @@ function SlideBody({ slide, step, teams, rename, renamePlayer }: {
           {slide.timer && <Timer seconds={slide.timer} />}
         </div>
       );
+    case "round":
+      return (
+        <div className="flex flex-col items-center gap-12 text-center">
+          <h1 className="font-display text-gold-gradient text-[220px] font-black leading-none">{slide.text}</h1>
+          <div className="emoji text-[100px]">🪔</div>
+        </div>
+      );
     case "question":
       return (
         <div className="flex w-full max-w-[1650px] flex-col items-center gap-8 text-center">
