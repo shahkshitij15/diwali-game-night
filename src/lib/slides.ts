@@ -14,8 +14,8 @@ export type Slide =
 
 // Players per team (edit names here). Shown on the Teams slide.
 export const defaultPlayers: string[][] = [
-  ["Player 1", "Player 2", "Player 3", "Player 4", "Player 5", "Player 6", "Player 7", "Player 8"],
-  ["Player 1", "Player 2", "Player 3", "Player 4", "Player 5", "Player 6", "Player 7", "Player 8"],
+  ["Shubham", "Akshay", "Roshan", "Manthan", "Meghna", "Anusha", "Sneha", "Saket"],
+  ["Sri", "Barfi", "Tirth", "Madhav", "Mudra", "Roro", "Tanvi", "Priyal"],
 ];
 
 // Mix timed, opinion, factual and hint-based questions for variety.
@@ -71,7 +71,7 @@ const emojis: { emoji: string; answer: string }[] = [
 const songs = ["Party", "A colour", "A city", "A food item", "A piece of clothing", "A family member"];
 
 export const slides: Slide[] = [
-  { kind: "title", group: "Welcome", label: "Title", title: "Diwali Game Night", subtitle: "Happy Diwali!" },
+  { kind: "title", group: "Welcome", label: "Title", title: "Baymisal Diwali Game Night", subtitle: "Happy Diwali!" },
   {
     kind: "agenda", group: "Welcome", label: "Rounds", title: "Rounds",
     items: ["Trivia", "Guess the Movie", "Sing a Song", "Hook Step", "Dumb Charades (Food Edition)"],
